@@ -24,11 +24,14 @@ catalogo = [
   {"id":"20", "nome": "Sapatilha da Penélope", "categoria": "Pés", "preco": 89.90}
 ]
 
+# função para salvar os produtos selecionados no carrinho, com with open (abrir um arquivo), carrinho csv (nome do arquivo que será abertro)d, "a" (append, ou adicionar novas informações no carrinho sempre no final do arquivo), newline (faz com que o python não pule linhas, organizando linha por linha), encoding=utf-8 (codificação dos caracteres), as arquivo (apelido que é criado com o arquivo que foi aberto) 
 def salvar_no_carrinho(produto):
     with open("carrinho.csv", "a", newline="", encoding="utf-8") as arquivo:
         escritor = csv.writer(arquivo)
         escritor.writerow([produto["id"], produto["nome"], produto["categoria"], produto["preco"]])
+        # escritor = csv.writer (preparação para a escrita no csv, formatanto as informações em formato de planilha), escritor.writerow (é a nova linha que será criada, com as informações do produto escolhido pelo usuário)
 
+# função para executar nossa loja
 def executar_loja():
     while True:
       print("\n⊰═════LOJA VIGARISTA═════⊱")
@@ -40,7 +43,7 @@ def executar_loja():
       print("5: Voltar ao Menu Principal")
 
       categoria = input("\nDigite a opção desejada: ").strip()
-
+      # condição para escolher a categoria dos produtos desejados
       if categoria == "1":
         categoria_escolhida = "Cabeça"
       elif categoria == "2":
@@ -55,6 +58,7 @@ def executar_loja():
         print("\n[Erro] Opção inválida!")
         continue
 
+      # loop para escolher o id do produto, caso não encontre ou não exista, ERRO!
       while True:
         print(f"\nAqui estão alguns produtos para {categoria_escolhida.lower()}:")
 
