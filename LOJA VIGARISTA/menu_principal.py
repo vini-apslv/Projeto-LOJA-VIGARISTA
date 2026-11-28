@@ -17,7 +17,8 @@ def exibir_menu(usuario):
         print("0 - SAIR")
 
         opcao = input("\nEscolha uma opção: ").strip()
-        
+
+        # bloco de condição para aceessar as opções do menu, chamando as funções 
         if opcao == "1":
             produtos.executar_loja()
             
