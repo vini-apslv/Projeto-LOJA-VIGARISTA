@@ -2,12 +2,13 @@
 import os
 import csv
 
+# função para gerenciar o carrinho do nosso cliente
 def gerenciar_carrinho():
     print("\n" + "=" * 35)
     print("      MEU CARRINHO - LOJA VIGARISTA     ")
     print("=" * 35)
     
-    # Verifica se o arquivo do carrinho existe, usando o import os
+    # Verificação se o arquivo do carrinho existe, usando o import os
     if not os.path.exists("carrinho.csv"):
         print("🛒 Seu carrinho está vazio!")
         print("=" * 35)
