@@ -2,7 +2,7 @@ import os
 import login
 import menu_principal
 
-# Apaga o carrinho antigo sempre que o programa é iniciado
+# Apaga o carrinho antigo sempre que o programa é iniciado, com o os.remove
 if os.path.exists("carrinho.csv"):
     os.remove("carrinho.csv")
     
