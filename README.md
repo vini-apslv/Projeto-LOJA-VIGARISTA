@@ -1,1 +1,0 @@
-# Projeto-LOJA-VIGARISTA
