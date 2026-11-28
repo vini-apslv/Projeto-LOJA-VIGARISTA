@@ -20,7 +20,7 @@ def gerenciar_carrinho():
 
     print("Itens adicionados:\n")
 
-    # Abre o carrinho.csv para ler os produtos salvos
+    # Abre o carrinho.csv para ler os produtos salvos. o "r" serve para apenas ler o arquivo. ("a" adiciona no final ,"w" apaga tudo e escreve do zero, "r" apenas le o arquivo.)
     with open("carrinho.csv", "r", encoding="utf-8") as arquivo:
         leitor = csv.reader(arquivo)
         for linha in leitor:
