@@ -4,14 +4,14 @@ import csv
 
 # função para gerenciar o carrinho do nosso cliente
 def gerenciar_carrinho():
-    print("\n" + "=" * 35)
+    print("\n" + "=" * 40)
     print("      MEU CARRINHO - LOJA VIGARISTA     ")
-    print("=" * 35)
+    print("=" * 40)
     
     # Verificação se o arquivo do carrinho existe, usando o import os
     if not os.path.exists("carrinho.csv"):
         print("🛒 Seu carrinho está vazio!")
-        print("=" * 35)
+        print("=" * 40)
         input("\nPressione ENTER para voltar ao Menu Principal...")
         return
 
@@ -35,8 +35,31 @@ def gerenciar_carrinho():
     if not tem_itens:
         print("🛒 Seu carrinho está vazio!")
     else:
-        print("-" * 35)
+        print("-" * 40)
         print(f"💰 VALOR TOTAL: R$ {total:.2f}")
 
     print("=" * 35)
-    input("\nPressione ENTER para voltar ao Menu Principal...")
+
+    # Laço de repetição para garantir que o usuário digite uma opção válida
+    while True:
+        print("\nO que você deseja fazer?")
+        print("[1] Finalizar Compra")
+        print("[0] Voltar ao Menu Principal")
+        
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            print("\n✅ Compra finalizada com sucesso! Obrigado por comprar na Loja Vigarista.")
+            
+            # Apaga o carrinho atual, pois a compra foi concluída
+            if os.path.exists("carrinho.csv"):
+                os.remove("carrinho.csv")
+                    
+            input("\nPressione ENTER para voltar ao Menu Principal...")
+            break
+        elif opcao == "0":
+            # Apenas sai da função e volta ao menu principal
+            return
+        else:
+            print("\n❌ Opção inválida! Digite apenas [1] para finalizar ou [0] para voltar.")
+    
