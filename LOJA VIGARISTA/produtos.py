@@ -1,4 +1,4 @@
-# importamos o csv para que nosso produtos.py consiga ler esses arquivos no formato de csv.Como iremos transferir para o carrinho.csv, importamos csv para o nosso pdotutos.py lidar com a organização
+# importamos o csv para que nosso produtos.py consiga ler esses arquivos no formato de csv.Como iremos transferir para o carrinho.csv, importamos csv para o nosso protutos.py lidar com a organização
 import csv  
 
 catalogo = [
@@ -40,7 +40,7 @@ def executar_loja():
       print("2: Corpo")
       print("3: Pernas")
       print("4: Pés")
-      print("5: Voltar ao Menu Principal")
+      print("0: Voltar ao Menu Principal")
 
       categoria = input("\nDigite a opção desejada: ").strip()
       # condição para escolher a categoria dos produtos desejados
@@ -52,7 +52,7 @@ def executar_loja():
         categoria_escolhida = "Pernas"
       elif categoria == "4":
         categoria_escolhida = "Pés"
-      elif categoria == "5":
+      elif categoria == "0":
         break  
       else:
         print("\n[Erro] Opção inválida!")
