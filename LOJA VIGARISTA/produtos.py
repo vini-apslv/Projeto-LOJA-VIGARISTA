@@ -1,5 +1,4 @@
-# importamos o csv para que nosso produtos.py consiga ler esses arquivos no formato de csv.Como iremos transferir para o carrinho.csv, importamos csv para o nosso protutos.py lidar com a organização
-import csv  
+import salvar_no_carrinho
 
 catalogo = [
   {"id":"1", "nome": "Óculos de Sol Vigarista", "categoria": "Cabeça", "preco": 89.90},
@@ -24,13 +23,6 @@ catalogo = [
   {"id":"20", "nome": "Sapatilha da Penélope", "categoria": "Pés", "preco": 89.90}
 ]
 
-# função para salvar os produtos selecionados no carrinho, com with open (abrir um arquivo), carrinho csv (nome do arquivo que será abertro)d, "a" (append, ou adicionar novas informações no carrinho sempre no final do arquivo), newline (faz com que o python não pule linhas, organizando linha por linha), encoding=utf-8 (codificação dos caracteres), as arquivo (apelido que é criado com o arquivo que foi aberto) 
-def salvar_no_carrinho(produto):
-    with open("carrinho.csv", "a", newline="", encoding="utf-8") as arquivo:
-        escritor = csv.writer(arquivo)
-        escritor.writerow([produto["id"], produto["nome"], produto["categoria"], produto["preco"]])
-        # escritor = csv.writer (preparação para a escrita no csv, formatanto as informações em formato de planilha), escritor.writerow (é a nova linha que será criada, com as informações do produto escolhido pelo usuário)
-
 # função para executar nossa loja
 def executar_loja():
     while True:
@@ -42,7 +34,7 @@ def executar_loja():
       print("4: Pés")
       print("0: Voltar ao Menu Principal")
 
-      categoria = input("\nDigite a opção desejada: ").strip()
+      categoria = input("\n👉 Digite a opção desejada: ").strip()
       # condição para escolher a categoria dos produtos desejados
       if categoria == "1":
         categoria_escolhida = "Cabeça"
@@ -79,7 +71,7 @@ def executar_loja():
         for produto in catalogo:
           if produto["id"] == escolha and produto["categoria"] == categoria_escolhida:
             print(f'\n[Sucesso] Produto adicionado: {produto["nome"]} (R$ {produto["preco"]:.2f})')
-            salvar_no_carrinho(produto)
+            salvar_no_carrinho.salvar_no_carrinho(produto)
             produto_encontrado = True
 
         if not produto_encontrado:
