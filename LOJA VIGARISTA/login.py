@@ -39,7 +39,7 @@ def realizar_login():
             print("Por favor, digite um número válido para a idade.")
 
     print("-" * 40)
-    print(f"Perfeito, {nome}! Você está pronto para acessar a nossa loja.")
+    print(f"Perfeito, {nome}! Você está pronto para acessar a nossa loja.✅")
     input("Pressione ENTER para acessar...")
     
     # Retorna um dicionário com os dados para serem usados em outros arquivos
