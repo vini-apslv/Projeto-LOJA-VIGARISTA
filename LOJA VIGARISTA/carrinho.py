@@ -5,10 +5,10 @@ import csv
 # função para gerenciar o carrinho do nosso cliente
 def gerenciar_carrinho():
     print("\n" + "=" * 40)
-    print("      MEU CARRINHO - LOJA VIGARISTA     ")
+    print("      🛒 MEU CARRINHO - LOJA VIGARISTA     ")
     print("=" * 40)
     
-    # Verificação se o arquivo do carrinho existe, usando o import os
+    # Verificação se o arquivo do carrinho existe, usando o import os. Caso não exista, o carrinho está vazio.
     if not os.path.exists("carrinho.csv"):
         print("🛒 Seu carrinho está vazio!")
         print("=" * 40)
@@ -16,22 +16,24 @@ def gerenciar_carrinho():
         return
 
     total = 0.0
+    # Validação para saber se realmente o carrinho está vazio.
     tem_itens = False
 
-    print("Itens adicionados:\n")
+    print("📦 Itens adicionados:\n")
 
     # Abre o carrinho.csv para ler os produtos salvos. o "r" serve para apenas ler o arquivo. ("a" adiciona no final ,"w" apaga tudo e escreve do zero, "r" apenas le o arquivo.)
     with open("carrinho.csv", "r", encoding="utf-8") as arquivo:
         leitor = csv.reader(arquivo)
         for linha in leitor:
+            tem_itens = True
             if linha: # Pula linhas vazias
-                tem_itens = True
                 # A ordem no CSV é: [id, nome, categoria, preco]
                 _, nome, categoria, preco = linha
                 preco_float = float(preco)
                 total += preco_float
                 print(f"- {nome} ({categoria}) ............ R$ {preco_float:.2f}")
 
+    # O programa automaticamente mostra que o carrinho está vazio quando não houver o arquivo carrinho.csv. Porém, para medidas protetivas, se de alguma maneira existir um carrinho.csv vazio e sem itens, usamos a variável "tem_itens" para fazer uma validação rápida e evitar quebras no programa.
     if not tem_itens:
         print("🛒 Seu carrinho está vazio!")
     else:
@@ -43,10 +45,10 @@ def gerenciar_carrinho():
     # Laço de repetição para garantir que o usuário digite uma opção válida
     while True:
         print("\nO que você deseja fazer?")
-        print("[1] Finalizar Compra")
-        print("[0] Voltar ao Menu Principal")
+        print("[1] 🛍️ Finalizar Compra")
+        print("[0] ⬅️ Voltar ao Menu Principal")
         
-        opcao = input("Escolha uma opção: ").strip()
+        opcao = input("👉 Escolha uma opção: ").strip()
 
         if opcao == "1":
             print("\n✅ Compra finalizada com sucesso! Obrigado por comprar na Loja Vigarista.")
