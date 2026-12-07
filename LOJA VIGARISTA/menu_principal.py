@@ -9,12 +9,12 @@ def exibir_menu(usuario):
     # loop  de repetição para selecionar as opções do menu. Caso cliente digite uma opção inválida, o loop retorna
     while True:
         print("\n ┈┈┈┈ MENU ┈┈┈┈")
-        print("1 - 👜PRODUTOS")
-        print("2 - 🛒MEU CARRINHO")
-        print("3 - 🤝TROCAS/DEVOLUÇÕES")
-        print("4 - 📱ENTRAR EM CONTATO")
-        print("5 - 👤MEU PERFIL")
-        print("0 - 📌SAIR")
+        print("1 - 👜 PRODUTOS")
+        print("2 - 🛒 MEU CARRINHO")
+        print("3 - 🤝 TROCAS/DEVOLUÇÕES")
+        print("4 - 📱 ENTRAR EM CONTATO")
+        print("5 - 👤 MEU PERFIL")
+        print("0 - 📌 SAIR")
 
         opcao = input("\n👉 Escolha uma opção: ").strip()
 
