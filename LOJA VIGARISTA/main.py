@@ -14,7 +14,7 @@ def main():
     # 2. Verifica se o login deu certo usando a variável que já guardamos
     if usuario:
         print("\n" + "=" * 40)
-        print("Acessando a Loja Vigarista...")
+        print("Acessando a Loja Vigarista....")
         print("=" * 40)
         print("\n[Sistema] Login realizado com sucesso!")
         
