@@ -53,10 +53,12 @@ def executar_loja():
       # loop para escolher o id do produto, caso não encontre ou não exista, ERRO!
       while True:
         print(f"\nAqui estão alguns produtos para {categoria_escolhida.lower()}:")
+        print("")
 
         for produto in catalogo:
           if produto["categoria"] == categoria_escolhida:
             print(f'{produto["id"]}: {produto["nome"]} - R$ {produto["preco"]:.2f}')
+            print("-" * 60)
 
         print("0: Voltar")
 
@@ -70,9 +72,12 @@ def executar_loja():
 
         for produto in catalogo:
           if produto["id"] == escolha and produto["categoria"] == categoria_escolhida:
-            print(f'\n[Sucesso] Produto adicionado: {produto["nome"]} (R$ {produto["preco"]:.2f})')
+            print(f'\n[Sucesso]✅ Produto adicionado: {produto["nome"]} (R$ {produto["preco"]:.2f})')
             salvar_no_carrinho.salvar_no_carrinho(produto)
             produto_encontrado = True
+          
 
         if not produto_encontrado:
-          print("\n[Erro] Produto não encontrado!")
+          print("\n[Erro]❌ Produto não encontrado!")
+
+        print("=" * 80)
