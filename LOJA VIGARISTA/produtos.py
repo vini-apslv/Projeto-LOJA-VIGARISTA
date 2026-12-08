@@ -47,7 +47,7 @@ def executar_loja():
       elif categoria == "0":
         break  
       else:
-        print("\n[Erro] Opção inválida!")
+        print("\n[Erro]❌ Opção inválida!")
         continue
 
       # loop para escolher o id do produto, caso não encontre ou não exista, ERRO!
