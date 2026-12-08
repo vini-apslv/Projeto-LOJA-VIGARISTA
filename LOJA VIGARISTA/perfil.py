@@ -8,14 +8,7 @@ def gerenciar_perfil(usuario):
         print(f"• Nome: {usuario['nome']}")
         print(f"• Idade: {usuario['idade']} anos")
         print("-" * 35)
-        print("0 ⬅️ Voltar para o Menu Principal")
+        input("\n ⬅️ Pressione ENTER para voltar...")
+        print("\nVoltando ao menu principal...")
         print("═" * 35)
-
-        opcao = input("👉 Escolha uma opção: ").strip()
-
-        if opcao == "0":
-            print("\nVoltando ao menu principal...")
-            break
-        else:
-            print("\n⚠️ Opção inválida! Digite 0 para voltar ao menu.")
-            input("Pressione ENTER para tentar novamente...")
+        return
