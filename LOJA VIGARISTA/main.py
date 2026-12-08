@@ -13,9 +13,9 @@ def main():
     
     # 2. Verifica se o login deu certo usando a variável que já guardamos
     if usuario:
-        print("\n" + "=" * 40)
+        print("\n" + "=" * 60)
         print("Acessando a Loja Vigarista....")
-        print("=" * 40)
+        print("=" * 60)
         print("\n[Sistema] Login realizado com sucesso!")
         
         # Abre o menu principal após a verificação de nome e idade e envia os dados usuário para dentro do menu
@@ -27,3 +27,4 @@ def main():
 # Bloco de segurança: garante que o programa só rode se este arquivo for o principal
 if __name__ == "__main__":
     main() 
+    
