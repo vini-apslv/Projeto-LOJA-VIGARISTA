@@ -1,9 +1,9 @@
 # função para realizar o login do usuário
 def realizar_login():
-    print("=" * 40)
+    print("=" * 60)
     print("Seja muito bem-vindo(a) à LOJA VIGARISTA!😊")
     input("Pressione ENTER para começar...")
-    print("=" * 40)
+    print("=" * 60)
 
     # Validação simples do Nome.
     while True:
