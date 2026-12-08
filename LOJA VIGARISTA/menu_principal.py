@@ -3,6 +3,7 @@ import produtos
 import trocas
 import contato
 import perfil
+import produtos_mais_caros
 
 # função para exibir o menu principal e receber os dados do usuario
 def exibir_menu(usuario):
@@ -14,6 +15,7 @@ def exibir_menu(usuario):
         print("3 - 🤝 TROCAS/DEVOLUÇÕES")
         print("4 - 📱 ENTRAR EM CONTATO")
         print("5 - 👤 MEU PERFIL")
+        print("6 - 🤑 PRODUTOS + CAROS")
         print("0 - 📌 SAIR")
 
         opcao = input("\n👉 Escolha uma opção: ").strip()
@@ -33,10 +35,13 @@ def exibir_menu(usuario):
             
         elif opcao == "5":
             perfil.gerenciar_perfil(usuario)
+
+        elif opcao == "6":
+            produtos_mais_caros.mostrar_mais_caros()
             
         elif opcao == "0":
             print("\nSaindo do sistema... Até logo!😊")
             break
         else:
-            print("❌ Opção inválida! Digite apenas números de 0 a 5.")
+            print("❌ Opção inválida! Digite apenas números de 0 a 6.")
             input("Pressione ENTER para tentar novamente...")
