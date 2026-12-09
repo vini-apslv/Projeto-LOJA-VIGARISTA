@@ -1,3 +1,11 @@
+# função para validar a idade do usuário
+def validar_idade(valor_idade):
+    try:
+        idade = int(str(valor_idade).strip())
+        return 0 < idade <= 100
+    except (ValueError, TypeError):
+        return False
+
 # função para realizar o login do usuário
 def realizar_login():
     print("=" * 60)
@@ -5,6 +13,7 @@ def realizar_login():
     input("Pressione ENTER para começar...")
     print("=" * 60)
 
+    
     # Validação simples do Nome.
     while True:
         # Coletando nome do usuário
@@ -27,16 +36,11 @@ def realizar_login():
     
     # Validação simples para garantir que a idade seja um número
     while True:
-        try:
-            idade = int(input("Digite a sua idade: "))
-
-            if 0 < idade <= 100:
-                break
-            else:
-                print("⚠️ Por favor, digite uma idade real entre 1 e 100 anos.")
-
-        except ValueError:
-            print("Por favor, digite um número válido para a idade.")
+        entrada_idade = input("Digite a sua idade: ")
+        if validar_idade(entrada_idade):
+            idade = int(entrada_idade.strip())
+            break
+        print("⚠️ Por favor, digite uma idade real entre 1 e 100 anos.")
 
     print("-" * 40)
     print(f"Perfeito, {nome}! Você está pronto para acessar a nossa loja.✅")
