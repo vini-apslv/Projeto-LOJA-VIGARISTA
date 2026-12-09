@@ -1,6 +1,7 @@
 # O import os serve para interagir com o sistema operacional, no nosso caso, usamos ele para verificar se o arquivo existe (os.path.exists). Resumindo, ele vai rondar o programa 
 import os
 import csv
+import salvar_no_carrinho
 
 # função para gerenciar o carrinho do nosso cliente
 def gerenciar_carrinho():
